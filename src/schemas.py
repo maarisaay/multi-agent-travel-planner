@@ -49,3 +49,29 @@ class DestinationResult(BaseModel):
 
     destination: str
     attractions: list[Attraction]
+
+
+class DayPlan(BaseModel):
+    """Represent a travel plan for a single day.
+
+    Attributes:
+        day: Sequential number of the travel day.
+        attractions: Names of attractions scheduled for the day.
+        notes: Additional recommendations for the day.
+    """
+
+    day: int = Field(ge=1)
+    attractions: list[str]
+    notes: str
+
+
+class Itinerary(BaseModel):
+    """Represent a complete travel itinerary.
+
+    Attributes:
+        destination: Target travel destination.
+        days: Daily plans for the entire trip.
+    """
+
+    destination: str
+    days: list[DayPlan] = Field(min_length=1)
